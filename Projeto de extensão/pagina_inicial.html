@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Página Inicial</title>
     <link rel="stylesheet" href="style.css">
+    
 </head>
 <body>
     <!-- David -->
@@ -23,8 +24,18 @@
     <main class="main">
         <!-- <h1 class="Marrom">O Sabor da Felicidade em Cada</h1>
         <h1 class="casquinha">Casquinha!</h1> -->
-        <div class="banner">
-          <img class="banner" src="assets/Cartaz Sorvete Verão Refrescar Calor Minimalista Rosa.png" alt="Não foi possível carregar a imagem.">
+        <div class="banner-carousel" id="bannerCarousel" aria-label="Destaques da sorveteria">
+            <div class="carousel-track" id="carouselTrack">
+                <div class="carousel-slide">
+                    <img class="banner" src="assets/Cartaz Sorvete Verão Refrescar Calor Minimalista Rosa.png" alt="Banner Sorvete Verão">
+                </div>
+                <div class="carousel-slide">
+                    <img class="banner" src="assets/Beige Purple Pink Bold Modern Ice Cream Promotion Poster.png" alt="Banner Sorvete Verão">
+                </div>
+                <!-- Depois, basta duplicar um <div class="carousel-slide">...</div> aqui -->
+            </div>
+
+            <div class="carousel-dots" id="carouselDots"></div>
         </div>
         <div class="container1">
             <img src="assets/Fotos principais produtos/acidez-do-cafe.webp" alt="Não foi possível carregar a imagem.">
@@ -93,5 +104,7 @@
 
     </div>
     </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
