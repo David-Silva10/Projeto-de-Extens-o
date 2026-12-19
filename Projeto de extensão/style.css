@@ -28,6 +28,21 @@ header{
     height: auto;
     box-shadow: 5px 10px 20px rgba(0, 0, 0, 0.542);
 }
+
+/* Desktop: preserva o visual original com logo centralizada e botão escondido */
+.header-topo {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.menu-toggle {
+    display: none;
+}
+
 header img{
     max-width:20vw ;
     height: auto;
@@ -57,7 +72,6 @@ header img{
         radial-gradient(at 20% 80%, #f0957d 0px, transparent 55%),
         /* Mancha azul suave na parte inferior direita */
         radial-gradient(at 85% 85%, #a8d8ea 0px, transparent 55%);
-    /* background-color: #f0957d; */
     border: 5px solid gainsboro;
 }
 
@@ -69,12 +83,8 @@ header img{
     transition: color 0.3s ease;
 }
 
-/* Muda a cor suavemente ao passar o mouse */
-.secoes h5 a:hover {
-    color: #4682B4;
-}
-
-div h5{
+div h5,
+.secoes h5 {
     color: #f28668;
     background-color: rgb(230, 230, 230);
     border-radius: 10px;
@@ -86,6 +96,7 @@ div h5{
     font-family: "Cabin", sans-serif;
     font-weight: 700;
 }
+
 h1{
     margin: 10px;
     margin-bottom: 0;
@@ -100,7 +111,6 @@ main {
     text-align: center;
     flex-direction: column;
     width: 100%;
-    /* background-color: #ffffff */
     background-image: 
     /* Mancha azul no canto superior esquerdo */
     radial-gradient(at 15% 15%, #9ad1e6 0px, transparent 55%),
@@ -135,11 +145,8 @@ img{
     margin: 0%;
     box-shadow: 5px 7px 15px rgba(0, 0, 0, 0.4);
 }
-/* main * {
-    margin: 10px 5px;
-} */
 main .container1 {
-    margin: 50px 0px; /* Apenas vertical (20px em cima e embaixo, 0 nas laterais) */
+    margin: 50px 0px;
 }
 /* =========================================
    CARROSSEL DE BANNERS
@@ -147,7 +154,7 @@ main .container1 {
 .banner-carousel {
     position: relative;
     width: 100%;
-    max-width: 1100px; /* Largura máxima do banner na página */
+    max-width: 1100px;
     aspect-ratio: 1024 / 469;
     margin: 20px auto;
     overflow: hidden;
@@ -178,12 +185,19 @@ main .container1 {
     flex-shrink: 0;
 }
 
+.carousel-slide picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+}
+
 .carousel-slide img,
 .carousel-slide img.banner {
     width: 100%;
     height: 100%;
     max-height: none;
-    object-fit: cover;
+    object-fit: contain;
     display: block;
     pointer-events: none;
 }
@@ -214,12 +228,6 @@ main .container1 {
     transform: scale(1.2);
 }
 
-
-/* @media (max-width: 768px) {
-    .banner-carousel {
-        height: 260px;
-    }
-} */
 .tituloLocalizacao{
     width: 350px;
     font-size: 50px;
@@ -237,22 +245,18 @@ main .container1 {
 }
 .container1 {
     display: flex;
-    flex-direction: row; /* Garante o alinhamento horizontal */
+    flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    flex-direction: row;
-    flex-wrap: wrap;
     gap: 20px;
 }
 .container3{
     display: flex;
-    flex-direction: row; /* Garante o alinhamento horizontal */
+    flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    flex-direction: row;
-    flex-wrap: wrap;
     gap: 20px;
 }
 .container3 img{
@@ -265,12 +269,10 @@ main .container1 {
 }
 .container-cobertura{
     display: flex;
-    flex-direction: row; /* Garante o alinhamento horizontal */
+    flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    flex-direction: row;
-    flex-wrap: wrap;
     gap: 20px;
     margin-bottom: 100px;
 }
@@ -281,8 +283,8 @@ main .container1 {
     display: flex;
     flex-direction: row;
     justify-content: center;
-    align-items: flex-start; /* Mantém os títulos "Nossas Coberturas Esquimós" e "Coberturas" alinhados no topo */
-    flex-wrap: wrap;       /* Em telas menores, elas se empilham automaticamente */
+    align-items: flex-start;
+    flex-wrap: wrap;
     gap: 40px;
     width: 100%;
     max-width: 1200px;
@@ -298,12 +300,10 @@ main .container1 {
 }
 .container2 {
     display: flex;
-    flex-direction: row; /* Garante o alinhamento horizontal */
+    flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    flex-direction: row;
-    flex-wrap: wrap;
     gap: 20px;
     margin-bottom: 100px;
     margin-top: 20px;
@@ -330,18 +330,16 @@ main .container1 {
     box-shadow: 5px 7px 15px rgba(0, 0, 0, 0.4);
 }
 .tituloAmbiente{
-    font-family: "Cabin";
+    font-family:Arial, Helvetica, sans-serif;
     font-size: 25px;
+    font-weight: 900;
     background-color: whitesmoke;
     padding: 10px;
     color: #976da1;
     width: 30%;
     font-weight: 700;
     margin-bottom: -10px;
-    /* box-shadow: 5px 7px 15px rgba(255, 255, 255, 0.6); */
     border-radius: 10px;
-    word-spacing: 5px;
-    
 }
 p{
     width: 500px;
@@ -351,9 +349,9 @@ p{
     color: #d95d3f;
 }
 .quebra-linha {
-    flex-basis: 100%; /* Ocupa a linha toda e força o próximo item a cair */
+    flex-basis: 100%;
     height: 0;
-  }
+}
 .opcoes {
     border-radius: 20px;
     border: 3px solid#f68052;
@@ -387,7 +385,6 @@ p{
     width: 100%;
     margin-top: 2%;
     padding: 14px;
-    /* box-shadow: 5px 7px 15px rgba(0, 0, 0, 0.4); */
 }
 .grade-produtos {
     display: flex;
@@ -434,9 +431,9 @@ p{
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 25px;             /* Aumentei um pouco o espaço entre os cards */
+    gap: 25px;
     width: 100%;
-    max-width: 1100px;     /* Aumentado para acomodar bem os cards maiores */
+    max-width: 1100px;
     margin: 30px auto;
     padding: 0 20px;
     box-sizing: border-box;
@@ -446,7 +443,7 @@ p{
     display: flex;
     flex-direction: column; 
     align-items: center;
-    width: 500px;          /* Aumentado de 180px para 240px */
+    width: 500px;
     background-color: #ffffff;
     border: 1px solid #dddddd;
     border-radius: 10px;
@@ -456,14 +453,14 @@ p{
 
 .card-1 img {
     width: 100%;
-    height: 500px;         /* Aumentado de 160px para 220px */
+    height: 500px;
     object-fit: cover;
     border-radius: 6px;
 }
 
 .card-1 p {
     margin: 12px 0 0 0;
-    font-size: 18px;       /* Aumentado levemente para acompanhar o card */
+    font-size: 18px;
     font-weight: bold;
     color: #333333;
     text-align: center;
@@ -479,7 +476,6 @@ p{
     margin-top: 2%;
     padding: 14px;
     text-align: center;
-    /* box-shadow: 5px 7px 15px rgba(0, 0, 0, 0.4); */
 }
 
 .opcoes1 {
@@ -495,7 +491,6 @@ p{
     font-size: 20px;
     padding: 13px;
     gap: 15px;
-    width: auto;
     width: 100%;
 }
 .titulo-opcao {
@@ -524,27 +519,17 @@ p{
     margin-top: 2%;
     padding: 14px;
     text-align: center;
-    /* box-shadow: 5px 7px 15px rgba(0, 0, 0, 0.4); */
 }
-
-
-
-/*Rodapé*/
 
 /* =========================================
    ESTILOS COMPLETOS DO RODAPÉ (style.css)
    ========================================= */
-
 .footer-sorveteria {
   background-color: #ffffff;
   background-image: 
-    /* Mancha azul no canto superior esquerdo */
     radial-gradient(at 15% 15%, #9ad1e6 0px, transparent 55%),
-    /* Mancha salmão/rosa no topo direito */
     radial-gradient(at 85% 20%, #f5c3bc 0px, transparent 50%),
-    /* Mancha coral/laranja mais forte na parte inferior esquerda */
     radial-gradient(at 20% 80%, #f0957d 0px, transparent 55%),
-    /* Mancha azul suave na parte inferior direita */
     radial-gradient(at 85% 85%, #a8d8ea 0px, transparent 55%);
   color: #2d2d2d;
   padding-top: 50px;
@@ -607,7 +592,6 @@ p{
   margin-bottom: 20px;
 }
 
-/* Redes Sociais (Ícones lado a lado) */
 .footer-sorveteria .social-links {
   display: flex !important;
   flex-direction: row !important;
@@ -638,7 +622,6 @@ p{
   transform: translateY(-3px);
 }
 
-/* Listas de Links e Horários */
 .footer-list {
   list-style: none;
   padding: 0;
@@ -664,7 +647,6 @@ p{
   padding-left: 5px;
 }
 
-/* Contato e Localização (Texto ao lado do ícone) */
 .footer-sorveteria .contact-item {
   display: flex !important;
   flex-direction: row !important;
@@ -690,7 +672,6 @@ p{
   text-align: left;
 }
 
-/* Botão Google Maps */
 .btn-maps {
   display: inline-block;
   margin-top: 8px;
@@ -728,7 +709,7 @@ p{
     flex-direction: column;
     align-items: center;
     width: 100%;
-    max-width: 1100px; /* Fica exatamente na mesma largura do carrossel */
+    max-width: 1100px;
     margin: 30px auto 50px auto;
     padding: 0 20px;
 }
@@ -751,4 +732,344 @@ p{
     border: 3px solid #f68052;
     border-radius: 20px;
     box-shadow: 5px 7px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* =========================================
+   RESPONSIVIDADE PARA TELAS MENORES
+   ========================================= */
+@media (max-width: 992px) {
+    .container-localizacao {
+        margin-right: 0;
+        max-width: 92%;
+        padding: 24px;
+    }
+
+    p {
+        max-width: 100%;
+    }
+
+    .ambiente {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 0 16px;
+    }
+
+    #imgAmbiente {
+        width: 100%;
+        max-width: 520px;
+    }
+
+    .tituloAmbiente {
+        width: auto;
+        max-width: 90%;
+    }
+
+    .card-1 {
+        width: 100%;
+        max-width: 440px;
+    }
+
+    .card-1 img {
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        padding-bottom: 12px;
+    }
+
+    .header-topo {
+        justify-content: space-between;
+        padding: 0 16px;
+    }
+
+    header img {
+        max-width: 195px;
+        width: auto;
+    }
+
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 46px;
+        height: 46px;
+        background-color: rgba(255, 255, 255, 0.92);
+        border: 2px solid #d95d3f;
+        border-radius: 12px;
+        padding: 10px;
+        cursor: pointer;
+        position: relative;
+        z-index: 1001;
+    }
+
+    .menu-toggle span {
+        display: block;
+        width: 100%;
+        height: 3px;
+        background-color: #d95d3f;
+        border-radius: 2px;
+        transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .menu-toggle.ativo {
+        position: fixed;
+        top: 18px;
+        right: 16px;
+    }
+
+    .menu-toggle.ativo span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .menu-toggle.ativo span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle.ativo span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* Menu lateral sobreposto no lado direito (35% da largura da tela) */
+    header .secoes {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: auto;
+        width: 40vw;
+        min-width: 160px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: stretch;
+        flex-wrap: nowrap;
+        margin-top: 0;
+        padding: 85px 10px 24px 10px;
+        gap: 10px;
+        border: none;
+        background-color: #fff;
+        border-left: 4px solid gainsboro;
+        border-radius: 20px 0 0 20px;
+        box-shadow: -8px 0 25px rgba(0, 0, 0, 0.35);
+        z-index: 1000;
+        overflow-y: auto;
+        transform: translateX(100%);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.3s ease, opacity 0.25s ease;
+    }
+
+    .secoes h5:hover{
+        
+    }
+
+    header .secoes.aberto {
+        transform: translateX(0);
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    header .secoes h5,
+    div h5 {
+        width: 100%;
+        height: auto;
+        font-size: 14px;
+        margin: 0;
+        padding: 10px 8px;
+        min-width: auto;
+        text-align: center;
+        word-wrap: break-word;
+    }
+
+    .banner-carousel {
+        width: calc(100% - 24px);
+        max-width: 420px;
+        aspect-ratio: 3 / 4;
+        margin: 14px auto;
+        border-radius: 16px;
+    }
+
+    .carousel-dots {
+        bottom: 8px;
+        gap: 7px;
+    }
+
+    .carousel-dot {
+        width: 9px;
+        height: 9px;
+    }
+
+    main .container1 {
+        margin: 28px 0;
+        padding: 0 12px;
+    }
+
+    .container-localizacao {
+        flex-direction: column;
+        margin-right: 0;
+        width: 100%;
+        max-width: 100%;
+        padding: 20px 16px;
+        gap: 12px;
+    }
+
+    .tituloLocalizacao {
+        width: 100%;
+        max-width: 100%;
+        font-size: 32px;
+        line-height: 1.15;
+    }
+
+    p {
+        width: 100%;
+        max-width: 100%;
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    main .container1 > iframe {
+        width: 100%;
+        max-width: 100%;
+        height: 280px;
+    }
+
+    .ambiente {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        padding: 0;
+        gap: 18px;
+    }
+
+    #imgAmbiente {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .tituloAmbiente {
+        width: auto;
+        max-width: 100%;
+        font-size: 20px;
+        padding: 8px 18px;
+        margin-bottom: 0;
+    }
+
+    .tituloCrepe,
+    .titulocaldas,
+    .tituloacompanhamentos {
+        font-size: 23px;
+        padding: 12px 10px;
+    }
+
+    .tituloSabores {
+        margin: 14px 12px;
+        padding: 8px 18px;
+        font-size: 19px;
+    }
+
+    .titulo-opcao {
+        font-size: 18px;
+        padding: 11px 24px;
+        max-width: 92%;
+    }
+
+    .container-cobertura {
+        margin-bottom: 40px;
+    }
+
+    .container-cobertura img {
+        width: 100%;
+        max-width: 280px;
+        height: auto;
+    }
+
+    .container2 {
+        margin-bottom: 50px;
+    }
+
+    .grade-produtos {
+        padding: 0 12px;
+        gap: 12px;
+    }
+
+    .card {
+        width: calc(50% - 8px);
+        min-width: 135px;
+        padding: 8px;
+    }
+
+    .card img {
+        height: 130px;
+    }
+
+    .card p {
+        font-size: 14px;
+    }
+
+    .grade-img-clientes {
+        padding: 0 12px;
+        gap: 16px;
+    }
+
+    .card-1 {
+        width: 100%;
+        max-width: 100%;
+        padding: 10px;
+    }
+
+    .card-1 img {
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+
+    .secao-mapa {
+        padding: 0 12px;
+        margin: 20px auto 35px auto;
+    }
+
+    .titulo-mapa {
+        font-size: 24px;
+        padding: 8px 20px;
+    }
+
+    .secao-mapa iframe {
+        height: 300px;
+    }
+
+    .footer-sorveteria {
+        padding-top: 35px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 0 18px 30px 18px;
+    }
+
+    .footer-logo {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .container1 img,
+    .container3 img,
+    .secoes-lado-a-lado .container-cobertura img {
+        width: 100%;
+        max-width: 240px;
+        height: 220px;
+    }
+
+    .tituloLocalizacao {
+        font-size: 27px;
+    }
+
+    header .secoes h5,
+    div h5 {
+        font-size: 13px;
+        padding: 8px 6px;
+    }
 }
