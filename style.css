@@ -184,6 +184,15 @@ main .container1 {
     height: 100%;
     flex-shrink: 0;
 }
+.carousel-track {
+    min-width: 0;
+    will-change: transform;
+}
+
+.carousel-slide {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
 
 .carousel-slide picture {
     display: block;

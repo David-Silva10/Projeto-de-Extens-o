@@ -56,10 +56,10 @@ if (carrossel && trilho) {
     const bolinhas = containerBolinhas ? Array.from(containerBolinhas.children) : [];
 
     function atualizarCarrossel() {
-        trilho.style.transform = `translateX(-${indiceAtual * 100}%)`;
-        bolinhas.forEach((bolinha, indice) => {
-            bolinha.classList.toggle("ativo", indice === indiceAtual);
-        });
+    trilho.style.transform = `translate3d(-${indiceAtual * 100}%, 0, 0)`;
+    bolinhas.forEach((bolinha, indice) => {
+        bolinha.classList.toggle("ativo", indice === indiceAtual);
+    });
     }
 
     function irParaSlide(indice) {
