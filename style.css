@@ -379,6 +379,9 @@ p{
     object-fit: cover;
     border-radius: 8px;
 }
+.container1 .opcoes img{
+    height: auto;
+}
 .tituloCrepe{
     color: #ffffff;
     font-family: 'Cabin';
@@ -883,10 +886,6 @@ p{
         transition: transform 0.3s ease, opacity 0.25s ease;
     }
 
-    .secoes h5:hover{
-        
-    }
-
     header .secoes.aberto {
         transform: translateX(0);
         opacity: 1;
@@ -1086,6 +1085,7 @@ p{
     .container1 .opcoes img {
     width: 250px;
     max-width: none;
+    height: auto;
     }
 
     .tituloLocalizacao {
